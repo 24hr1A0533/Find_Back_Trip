@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login & Sign Up | Agri-Load Pooling</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --agri-green: #0f766e;
+        --agri-green-dark: #0b4f4c;
+        --agri-gold: #fbbf24;
+        --agri-cream: #f6f7f2;
+        --agri-text: #183033;
+        --bg-body: linear-gradient(180deg, #f4fbf7 0%, #ffffff 100%);
+        --card-bg: #ffffff;
+        --heading: #102f2f;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--agri-text);
+        background: var(--bg-body);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--agri-green), #2bb673);
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--agri-green-dark);
+      }
+
+      .auth-card {
+        background: var(--card-bg);
+        border-radius: 1.5rem;
+        border: 1px solid rgba(15, 118, 110, 0.1);
+        box-shadow: 0 20px 45px rgba(15, 118, 110, 0.08);
+      }
+
+      .btn-primary-custom {
+        background: var(--agri-green);
+        border-color: var(--agri-green);
+        color: #fff;
+        border-radius: 999px;
+        padding: 0.8rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+      }
+
+      .btn-primary-custom:hover {
+        background: var(--agri-green-dark);
+        border-color: var(--agri-green-dark);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary-custom {
+        background: #ffffff;
+        border: 1px solid rgba(15, 118, 110, 0.2);
+        color: var(--agri-green-dark);
+        border-radius: 999px;
+        padding: 0.6rem 1.2rem;
+        font-weight: 600;
+      }
+
+      .form-control, .form-select {
+        border-radius: 0.75rem;
+        padding: 0.75rem 1rem;
+        border: 1.5px solid #d1d5db;
+      }
+
+      .form-control:focus, .form-select:focus {
+        border-color: var(--agri-green);
+        box-shadow: 0 0 0 0.25rem rgba(15, 118, 110, 0.18);
+      }
+
+      .demo-box {
+        background: #f0fdf4;
+        border: 1px dashed #86efac;
+        border-radius: 1rem;
+      }
+
+      /* Accessibility Mode styles */
+      body.accessibility-mode {
+        font-size: 19px !important;
+      }
+      body.accessibility-mode .btn {
+        min-height: 55px !important;
+        font-size: 18px !important;
+        font-weight: 700 !important;
+      }
+      body.accessibility-mode .form-control,
+      body.accessibility-mode .form-select {
+        font-size: 18px !important;
+        padding: 0.9rem !important;
+      }
+      body.accessibility-mode h2 {
+        font-size: 2.2rem !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar with Language and Accessibility -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <span class="brand-mark">A</span>
+          <span>Agri-Load</span>
+        </a>
+        <div class="d-flex align-items-center gap-2">
+          <!-- Language Selector Dropdown in Navbar -->
+          <div class="input-group input-group-sm" style="max-width: 170px;">
+            <span class="input-group-text bg-white border-end-0 text-success">🌐</span>
+            <select class="form-select language-select-dropdown border-start-0 ps-0 fw-semibold" id="navLanguageSelect" aria-label="Select language">
+              <option value="en">English</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+            </select>
+          </div>
+
+          <!-- Accessibility Toggle Button -->
+          <button id="accessibilityToggle" class="btn btn-secondary-custom btn-sm px-3" type="button" title="Toggle Accessibility Voice Mode">
+            ♿ <span class="d-none d-md-inline" data-i18n="nav.accessibility">Voice Mode</span>
+          </button>
+
+          <a href="index.html" class="btn btn-outline-secondary rounded-pill px-3 py-1 btn-sm">
+            ← <span data-i18n="nav.home">Home</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Auth Container -->
+    <main class="container my-auto py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 col-xl-5">
+          <div class="auth-card p-4 p-md-5">
+            <div class="text-center mb-4">
+              <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2 mb-2">
+                🔒 Firebase Secure Auth
+              </span>
+              <h2 id="authFormTitle" class="fw-bold mb-1" data-i18n="auth.loginTitle">Sign In to Agri-Load</h2>
+              <p id="authFormSubtitle" class="text-muted small" data-i18n="auth.subtitle">
+                Access your farm loads, travel pools, and secure payment receipts
+              </p>
+            </div>
+
+            <!-- Error alert -->
+            <div id="authErrorAlert" class="alert alert-danger d-none py-2 px-3 small rounded-3" role="alert"></div>
+
+            <!-- Auth Form -->
+            <form id="agriAuthForm" novalidate>
+              <!-- Language Selection in Sign-in Form -->
+              <div class="mb-3">
+                <label for="authLanguageSelect" class="form-label fw-semibold" data-i18n="auth.langLabel">Select Preferred Language</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light text-success">🌐</span>
+                  <select class="form-select language-select-dropdown fw-semibold" id="authLanguageSelect" aria-label="Select preferred language">
+                    <option value="en">English (English)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                  </select>
+                </div>
+                <small class="text-muted">Voice prompts and microphone recognition will use this language.</small>
+              </div>
+
+              <div class="mb-3">
+                <label for="authEmail" class="form-label fw-semibold" data-i18n="auth.emailLabel">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light text-muted">✉️</span>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="authEmail"
+                    placeholder="name@example.com"
+                    data-i18n-placeholder="auth.emailPlaceholder"
+                    required
+                    autocomplete="email"
+                  />
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="authPassword" class="form-label fw-semibold" data-i18n="auth.passwordLabel">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light text-muted">🔑</span>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="authPassword"
+                    placeholder="Enter your password"
+                    data-i18n-placeholder="auth.passwordPlaceholder"
+                    required
+                    minlength="6"
+                    autocomplete="current-password"
+                  />
+                  <button class="btn btn-outline-secondary" type="button" id="togglePasswordBtn" aria-label="Toggle password visibility">
+                    👁️
+                  </button>
+                </div>
+              </div>
+
+              <div class="mb-4" id="confirmPasswordContainer" style="display: none;">
+                <label for="authConfirmPassword" class="form-label fw-semibold" data-i18n="auth.confirmPasswordLabel">Confirm Password</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light text-muted">🔒</span>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="authConfirmPassword"
+                    placeholder="Re-enter your password"
+                    data-i18n-placeholder="auth.confirmPasswordPlaceholder"
+                    autocomplete="new-password"
+                  />
+                </div>
+              </div>
+
+              <button type="submit" id="authSubmitBtn" class="btn btn-primary-custom w-100 py-3 mb-3" data-i18n="auth.loginBtn">
+                Sign In
+              </button>
+
+              <div class="text-center mb-4">
+                <a href="#" id="authSwitchModeBtn" class="text-success fw-semibold text-decoration-none" data-i18n="auth.switchSignup">
+                  Don't have an account? Sign Up
+                </a>
+              </div>
+            </form>
+
+            <!-- Quick Demo Users -->
+            <div class="demo-box p-3 text-center">
+              <p class="small text-muted mb-2 fw-semibold">⚡ Quick 1-Click Demo Login</p>
+              <div class="d-flex gap-2 justify-content-center">
+                <button type="button" id="demoFarmerBtn" class="btn btn-sm btn-outline-success rounded-pill px-3 py-1">
+                  🌾 Farmer Demo
+                </button>
+                <button type="button" id="demoTravelerBtn" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1">
+                  🚗 Traveler Demo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer py-3 text-center text-muted small mt-auto border-top bg-white">
+      <div class="container">
+        © 2026 Agri-Load • Rural Logistics & Transport Pooling
+      </div>
+    </footer>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Modules -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+      // Toggle password visibility
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const passwordInput = document.getElementById('authPassword');
+      if (togglePasswordBtn && passwordInput) {
+        togglePasswordBtn.addEventListener('click', () => {
+          const isPassword = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+          togglePasswordBtn.textContent = isPassword ? '🙈' : '👁️';
+        });
+      }
+
+      // Sync form language dropdown with active language
+      const authLangSelect = document.getElementById('authLanguageSelect');
+      if (authLangSelect && window.i18n) {
+        authLangSelect.value = window.i18n.getLanguage();
+        authLangSelect.addEventListener('change', (e) => {
+          const chosen = e.target.value;
+          window.i18n.setLanguage(chosen);
+          localStorage.setItem('agri-load-lang', chosen);
+          sessionStorage.setItem('agri-load-lang', chosen);
+        });
+      }
+
+      // Accessibility Toggle
+      const accessibilityToggle = document.getElementById('accessibilityToggle');
+      let accessibilityMode = localStorage.getItem('agri-load-accessibility') === 'true';
+
+      function applyAccessibility(enabled) {
+        if (enabled) {
+          document.body.classList.add('accessibility-mode');
+          if (accessibilityToggle) accessibilityToggle.classList.add('btn-success', 'text-white');
+          localStorage.setItem('agri-load-accessibility', 'true');
+          if (window.i18n) window.i18n.speak('Accessibility mode enabled. Please select your language and enter your credentials.');
+        } else {
+          document.body.classList.remove('accessibility-mode');
+          if (accessibilityToggle) accessibilityToggle.classList.remove('btn-success', 'text-white');
+          localStorage.setItem('agri-load-accessibility', 'false');
+          if (window.i18n) window.i18n.stopSpeaking();
+        }
+      }
+
+      if (accessibilityMode) {
+        applyAccessibility(true);
+      }
+
+      accessibilityToggle?.addEventListener('click', () => {
+        accessibilityMode = !accessibilityMode;
+        applyAccessibility(accessibilityMode);
+      });
+    </script>
+  </body>
+</html>
